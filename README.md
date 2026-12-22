@@ -1,2 +1,11 @@
-# instagram-ai-creator
-AI-powered Instagram Telugu cartoon video creator
+# Instagram AI Creator
+
+Telugu AI Cartoon Video Creator.
+
+## Features
+- Telugu Story Generation
+- AI Voiceover
+- Cartoon Images
+- Telugu Subtitles
+- FFmpeg Video Editing
+- Hyperframes Integration
