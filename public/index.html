@@ -1,1 +1,43 @@
-test
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10251b"><title>Mana Chinni Kathalu — AI Creator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brandmark">~ MANA CHINNI KATHALU ~<small>AI CINEMATIC STUDIO</small></div><div class="status"><i id="apiDot"></i><span id="apiStatus">Checking backend…</span></div></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">STORY TO SCREEN</p><h1>AI Cinematic<br><em>Video Creator</em></h1><p class="sub">Mee story ni cinematic vertical Reel-ga create cheyyandi.</p></div><div class="hero-chip">9:16 · 1080×1920 · 30 FPS</div></section>
+  <section class="panel"><div class="section-head"><div><span class="step">01</span><h2>Project assets</h2></div><span class="muted">Upload your references</span></div>
+    <div class="upload-grid">
+      <label class="upload-card"><span class="upload-icon">👨🏽‍🌾</span><b>Farmer character reference</b><small>Same farmer identity</small><input type="file" accept="image/*" data-role="character"></label>
+      <label class="upload-card"><span class="upload-icon">🎬</span><b>Reference Reel</b><small>Visual style reference</small><input type="file" accept="video/*" data-role="reference"></label>
+      <label class="upload-card"><span class="upload-icon">🎙️</span><b>Tenglish voice-over</b><small>Narrator audio</small><input type="file" accept="audio/*" data-role="voice"></label>
+      <label class="upload-card"><span class="upload-icon">🗣️</span><b>Farmer dialogue audio</b><small>Dialogue / lip-sync track</small><input type="file" accept="audio/*" data-role="dialogue"></label>
+      <label class="upload-card"><span class="upload-icon">🎵</span><b>Background music</b><small>Music track</small><input type="file" accept="audio/*" data-role="music"></label>
+      <label class="upload-card"><span class="upload-icon">✨</span><b>Sound effects</b><small>Farm / touch / reaction</small><input type="file" accept="audio/*" data-role="sfx"></label>
+      <label class="upload-card"><span class="upload-icon">🖼️</span><b>Extra scene images</b><small>Plant, farm, science visuals</small><input type="file" accept="image/*" multiple data-role="extras"></label>
+      <label class="upload-card"><span class="upload-icon">📹</span><b>Manual video clips</b><small>Fallback if AI is unavailable</small><input type="file" accept="video/*" multiple data-role="clips"></label>
+    </div><div id="uploadList" class="upload-list">No files uploaded yet.</div>
+  </section>
+  <section class="panel"><div class="section-head"><div><span class="step">02</span><h2>Story & scenes</h2></div><button class="ghost" id="resetScenes">Reset scenes</button></div>
+    <div class="story-title"><label>Project title<input id="projectTitle" value="Raithu Polamlo Oka Vinta"></label><label>Farmer identity notes<input id="identity" value="Middle-aged Indian farmer, same face, black moustache, white shirt, white dhoti, shoulder towel, brown sandals"></label></div>
+    <div id="sceneList" class="scene-list"></div>
+  </section>
+  <section class="panel"><div class="section-head"><div><span class="step">03</span><h2>Generation & editor</h2></div><span class="muted">Real API calls · status and errors shown</span></div>
+    <div class="notice"><b>Character consistency note:</b> The uploaded farmer image is stored as a reference and used in prompt guidance. The selected text-to-image endpoint does not accept a reference image, so identical identity across newly generated stills is not guaranteed. For strict character-reference conditioning, connect a model endpoint that explicitly supports reference images/elements.</div>
+    <div class="toolbar"><button class="primary" id="generateAll">GENERATE SCENES</button><button class="secondary" id="renderBtn">EXPORT MP4</button></div>
+    <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><div id="progressText">Ready. Upload assets or generate scenes.</div></div>
+    <div id="editor" class="editor"><div class="empty">Your generated scene previews and video clips will appear here.</div></div>
+  </section>
+  <section class="panel"><div class="section-head"><div><span class="step">04</span><h2>Subtitles</h2></div><span class="muted">Edit Tenglish captions</span></div><textarea id="subtitles" rows="7">Oka roju mana raithu tana polamlo pani chesthunnadu. Appude athaniki oka vinthaina mokka kanipinchindhi!
+Arey! Ee mokka enti intha vinthaga undhi?
+Mana raithu aa mokka aakuni mellaga touch chesadu...
+Abbaa! Amma baboi! Nenu muttagane aakulu muduchukunnaye enti?
+Ee mokka peru Mimosa Pudica. Deenine Touch-Me-Not Plant ani pilustharu.
+Deeni aakulanu touch chesinappudu electrical signals travel avuthayi. Specialized cells lo water pressure maaruthundhi. Andhukee aakulu muduchukuntayi!
+Nature lo manaki teliyani ilanti enno adbhuthalu unnayi. Mana Chinni Kathalu ni follow avvandi!</textarea><p class="hint">Current export builds the MP4 video and mixes uploaded audio. Subtitle burn-in needs a configured subtitle-rendering pass; it is not silently faked.</p></section>
+  <footer>Mana Chinni Kathalu · Built for mobile-first creation</footer>
+</main><div id="toast" role="status"></div><script src="script.js"></script>
+</body></html>
